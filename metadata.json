@@ -1,0 +1,6 @@
+{
+  "name": "ExcelDash",
+  "description": "A simple web app that allows uploading an Excel file, parsing it, storing it in localStorage, and displaying/editing it in a dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
