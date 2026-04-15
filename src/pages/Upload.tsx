@@ -23,7 +23,7 @@ export default function Upload() {
 
   const processFile = async (file: File) => {
     if (!file.name.match(/\.(xlsx|xls|csv)$/)) {
-      setError('Please upload a valid Excel file (.xlsx, .xls, or .csv)');
+      setError('Veuillez importer un fichier Excel valide (.xlsx, .xls ou .csv)');
       return;
     }
 
@@ -33,7 +33,7 @@ export default function Upload() {
     try {
       const data = await parseExcel(file);
       if (data.length === 0) {
-        setError('The uploaded file contains no data.');
+        setError('Le fichier importé ne contient aucune donnée.');
         setIsUploading(false);
         return;
       }
@@ -42,7 +42,7 @@ export default function Upload() {
       navigate('/');
     } catch (err) {
       console.error(err);
-      setError('Failed to parse the Excel file. Please ensure it is properly formatted.');
+      setError('Échec de l\'analyse du fichier Excel. Veuillez vous assurer qu\'il est correctement formaté.');
       setIsUploading(false);
     }
   };
@@ -66,8 +66,8 @@ export default function Upload() {
     <>
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-800">Upload Excel</h1>
-          <p className="text-sm text-slate-500 mt-1">Import your data into the dashboard</p>
+          <h1 className="text-2xl font-semibold text-slate-800">Importer Excel</h1>
+          <p className="text-sm text-slate-500 mt-1">Importez vos données dans le tableau de bord</p>
         </div>
       </header>
 
@@ -76,9 +76,9 @@ export default function Upload() {
           <FileSpreadsheet className="h-8 w-8 text-blue-600" />
         </div>
         
-        <h2 className="text-xl font-semibold text-slate-800 mb-2">Upload Excel Data</h2>
+        <h2 className="text-xl font-semibold text-slate-800 mb-2">Importer des données Excel</h2>
         <p className="text-slate-500 mb-8 max-w-md mx-auto text-sm">
-          Upload your .xlsx, .xls, or .csv file to populate the dashboard. The first row will be used as column headers.
+          Importez votre fichier .xlsx, .xls ou .csv pour remplir le tableau de bord. La première ligne sera utilisée comme en-têtes de colonnes.
         </p>
 
         {error && (
@@ -110,10 +110,10 @@ export default function Upload() {
           <UploadIcon className={`mx-auto h-10 w-10 mb-4 ${isDragging ? 'text-blue-500' : 'text-slate-400'}`} />
           
           <p className="text-base font-medium text-slate-800 mb-1">
-            {isUploading ? 'Processing...' : 'Click or drag file to this area to upload'}
+            {isUploading ? 'Traitement en cours...' : 'Cliquez ou glissez un fichier dans cette zone pour l\'importer'}
           </p>
           <p className="text-xs text-slate-500">
-            Support for a single or bulk upload. Strictly prohibit from uploading company data or other band files.
+            Supporte le téléchargement unique ou en masse. Il est strictement interdit de télécharger des données d'entreprise ou d'autres fichiers sensibles.
           </p>
         </div>
       </div>

@@ -31,7 +31,7 @@ function Navigation() {
           className={`px-4 md:px-6 py-3 text-[0.9rem] font-medium flex items-center gap-3 md:border-l-[3px] ${location.pathname === '/' ? 'text-blue-600 bg-blue-50 md:border-blue-600' : 'text-slate-500 border-transparent hover:bg-slate-50'}`}
         >
           <LayoutDashboard className="w-[18px] h-[18px]" />
-          Dashboard
+          Tableau de bord
         </Link>
         <Link 
           to="/upload" 
@@ -39,11 +39,11 @@ function Navigation() {
           className={`px-4 md:px-6 py-3 text-[0.9rem] font-medium flex items-center gap-3 md:border-l-[3px] ${location.pathname === '/upload' ? 'text-blue-600 bg-blue-50 md:border-blue-600' : 'text-slate-500 border-transparent hover:bg-slate-50'}`}
         >
           <UploadIcon className="w-[18px] h-[18px]" />
-          Upload Excel
+          Importer Excel
         </Link>
       </nav>
       <div className="hidden md:block mt-auto px-6 py-4 text-xs text-slate-500 bg-slate-100 rounded-md mx-4 mb-4">
-        <strong className="text-slate-700">Sync Status:</strong> Local Storage Active
+        <strong className="text-slate-700">Statut de synchro :</strong> Stockage local actif
       </div>
     </aside>
   );

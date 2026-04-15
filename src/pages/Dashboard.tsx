@@ -21,7 +21,7 @@ export default function Dashboard() {
   };
 
   const handleDeleteRow = (id: string) => {
-    if (window.confirm('Are you sure you want to delete this row?')) {
+    if (window.confirm('Êtes-vous sûr de vouloir supprimer cette ligne ?')) {
       const newData = data.filter(row => row._id !== id);
       setData(newData);
       saveData(newData);
@@ -66,8 +66,8 @@ export default function Dashboard() {
     <>
       <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-800">Dashboard</h1>
-          <p className="text-sm text-slate-500 mt-1">Manage your academic records</p>
+          <h1 className="text-2xl font-semibold text-slate-800">Tableau de bord</h1>
+          <p className="text-sm text-slate-500 mt-1">Gérez vos dossiers académiques</p>
         </div>
         
         <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
@@ -76,7 +76,7 @@ export default function Dashboard() {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
               <input
                 type="text"
-                placeholder="Search students..."
+                placeholder="Rechercher des étudiants..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full py-2 pr-3 pl-9 border border-slate-200 rounded-md text-sm focus:outline-none focus:ring-1 focus:ring-blue-600 focus:border-blue-600"
@@ -90,7 +90,7 @@ export default function Dashboard() {
               className="px-4 py-2 rounded-md text-sm font-medium border border-slate-200 bg-white hover:bg-slate-50 transition-colors flex items-center justify-center gap-2 w-full sm:w-auto"
             >
               <Plus className="w-4 h-4" />
-              {isAddingMode ? 'Cancel Add' : 'Add Row'}
+              {isAddingMode ? 'Annuler l\'ajout' : 'Ajouter une ligne'}
             </button>
           )}
         </div>
@@ -98,7 +98,7 @@ export default function Dashboard() {
 
       {isAddingMode && data.length > 0 && (
         <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-          <h3 className="text-sm font-medium text-blue-800 mb-3">Add New Row</h3>
+          <h3 className="text-sm font-medium text-blue-800 mb-3">Ajouter une nouvelle ligne</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {columns.map(column => (
               <div key={`new-${column}`}>
@@ -108,7 +108,7 @@ export default function Dashboard() {
                   value={newRowData[column] || ''}
                   onChange={(e) => handleNewRowInputChange(e, column)}
                   className="block w-full rounded-md border-slate-200 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm px-3 py-2 border"
-                  placeholder={`Enter ${column}`}
+                  placeholder={`Entrer ${column}`}
                 />
               </div>
             ))}
@@ -118,7 +118,7 @@ export default function Dashboard() {
               onClick={handleAddRow}
               className="px-4 py-2 rounded-md text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
             >
-              Save Row
+              Enregistrer la ligne
             </button>
           </div>
         </div>

@@ -13,7 +13,7 @@ export default function Table({ data, onUpdateRow, onDeleteRow }: TableProps) {
   if (data.length === 0) {
     return (
       <div className="bg-white rounded-lg border border-slate-200 shadow-sm flex-1 flex items-center justify-center p-12">
-        <p className="text-slate-500">No data available. Please upload an Excel file.</p>
+        <p className="text-slate-500">Aucune donnée disponible. Veuillez importer un fichier Excel.</p>
       </div>
     );
   }
@@ -88,13 +88,13 @@ export default function Table({ data, onUpdateRow, onDeleteRow }: TableProps) {
                         onClick={handleSaveEdit}
                         className="text-blue-600 hover:text-blue-700"
                       >
-                        Save
+                        Enregistrer
                       </button>
                       <button
                         onClick={handleCancelEdit}
                         className="text-slate-500 hover:text-slate-700"
                       >
-                        Cancel
+                        Annuler
                       </button>
                     </div>
                   ) : (
@@ -103,13 +103,13 @@ export default function Table({ data, onUpdateRow, onDeleteRow }: TableProps) {
                         onClick={() => handleEditClick(row)}
                         className="text-blue-600 hover:text-blue-700"
                       >
-                        Edit
+                        Modifier
                       </button>
                       <button
                         onClick={() => onDeleteRow(row._id)}
                         className="text-red-500 hover:text-red-600"
                       >
-                        Delete
+                        Supprimer
                       </button>
                     </div>
                   )}
